@@ -1,0 +1,21 @@
+relationship 16742a78-b50e-40bc-8ce6-d2de4d96f6e8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Mục tiêu doanh thu'.'Đầu tháng'
+	toColumn: LocalDateTable_868e4720-01de-4218-b1bc-327f9065d94f.Date
+
+relationship AutoDetected_3ac5d683-a3b3-45ec-9842-695b63be4bf5
+	fromColumn: 'Đơn hàng chi tiết'.'Mã cửa hàng'
+	toColumn: 'Cửa hàng'.'Mã cửa hàng'
+
+relationship AutoDetected_9cce3455-6de0-4872-ab51-1cece973bce0
+	fromColumn: 'Đơn hàng chi tiết'.'Mã sản phẩm (SKU)'
+	toColumn: 'Sản phẩm'.'Mã sản phẩm (SKU)'
+
+relationship AutoDetected_8a2aa056-16eb-4eb1-b06e-1bc213e6e0a4
+	fromColumn: 'Đơn hàng chi tiết'.'Mã khách hàng'
+	toColumn: 'Khách hàng'.'Mã khách hàng'
+
+relationship 519886dc-9a6a-2c4a-0e65-51aa0cc49f57
+	fromColumn: 'Đơn hàng chi tiết'.'Ngày đặt hàng'
+	toColumn: 'Danh mục Ngày'.Ngày
+

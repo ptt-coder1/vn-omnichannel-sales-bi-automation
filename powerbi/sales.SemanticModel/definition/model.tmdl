@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Cửa hàng","Đơn hàng chi tiết","Khách hàng","Mục tiêu doanh thu","Danh mục Ngày","Sản phẩm","_Measures"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table 'Cửa hàng'
+ref table 'Đơn hàng chi tiết'
+ref table DateTableTemplate_41a30860-e7a7-4e7a-9edc-5ef2c5e4ed83
+ref table 'Khách hàng'
+ref table 'Mục tiêu doanh thu'
+ref table LocalDateTable_868e4720-01de-4218-b1bc-327f9065d94f
+ref table 'Danh mục Ngày'
+ref table 'Sản phẩm'
+ref table _Measures
+ref table Chon_Chi_So
+
+ref cultureInfo en-US
+

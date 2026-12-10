@@ -1,0 +1,57 @@
+table 'Mục tiêu doanh thu'
+	lineageTag: 947d4810-fbec-4022-a16f-79868757a79e
+
+	column 'Đầu tháng'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7bafc40b-da87-4056-9344-134b9a2dd429
+		summarizeBy: none
+		sourceColumn: Đầu tháng
+
+		variation Variation
+			isDefault
+			relationship: 16742a78-b50e-40bc-8ce6-d2de4d96f6e8
+			defaultHierarchy: LocalDateTable_868e4720-01de-4218-b1bc-327f9065d94f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Kênh bán'
+		dataType: string
+		lineageTag: d6577a1c-f333-4c1a-9a47-f6146a02ba5b
+		summarizeBy: none
+		sourceColumn: Kênh bán
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Khu vực'
+		dataType: string
+		lineageTag: 1341c866-9ae4-4f6b-a234-cad866c8dd0f
+		summarizeBy: none
+		sourceColumn: Khu vực
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mục tiêu doanh thu thuần (VNĐ)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dc246d7-32fe-40a8-89c3-80eab5d0e01c
+		summarizeBy: sum
+		sourceColumn: Mục tiêu doanh thu thuần (VNĐ)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Mục tiêu doanh thu' = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("dsn=sales_vn_dwh", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "sales_vn_dwh", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "mart", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "vw_bi_muc_tieu", Kind = "View"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

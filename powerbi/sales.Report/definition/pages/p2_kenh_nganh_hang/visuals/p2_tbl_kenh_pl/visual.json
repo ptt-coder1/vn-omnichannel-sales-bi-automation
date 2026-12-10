@@ -1,0 +1,231 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "p2_tbl_kenh_pl",
+  "position": {
+    "x": 1064,
+    "y": 578,
+    "z": 1100,
+    "height": 488,
+    "width": 836,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Đơn hàng chi tiết"
+                    }
+                  },
+                  "Property": "Kênh bán"
+                }
+              },
+              "queryRef": "Đơn hàng chi tiết.Kênh bán",
+              "nativeQueryRef": "Kênh bán"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tổng số đơn phát sinh"
+                }
+              },
+              "queryRef": "_Measures.Tổng số đơn phát sinh",
+              "nativeQueryRef": "Tổng số đơn phát sinh"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Doanh thu thuần (VNĐ)"
+                }
+              },
+              "queryRef": "_Measures.Doanh thu thuần (VNĐ)",
+              "nativeQueryRef": "Doanh thu thuần (VNĐ)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tỷ lệ chiết khấu %"
+                }
+              },
+              "queryRef": "_Measures.Tỷ lệ chiết khấu %",
+              "nativeQueryRef": "Tỷ lệ chiết khấu %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tỷ lệ phí sàn %"
+                }
+              },
+              "queryRef": "_Measures.Tỷ lệ phí sàn %",
+              "nativeQueryRef": "Tỷ lệ phí sàn %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tỷ lệ hủy & hoàn hàng %"
+                }
+              },
+              "queryRef": "_Measures.Tỷ lệ hủy & hoàn hàng %",
+              "nativeQueryRef": "Tỷ lệ hủy & hoàn hàng %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Biên lợi nhuận đóng góp %"
+                }
+              },
+              "queryRef": "_Measures.Biên lợi nhuận đóng góp %",
+              "nativeQueryRef": "Biên lợi nhuận đóng góp %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Giá trị đơn trung bình AOV (VNĐ)"
+                }
+              },
+              "queryRef": "_Measures.Giá trị đơn trung bình AOV (VNĐ)",
+              "nativeQueryRef": "Giá trị đơn trung bình AOV (VNĐ)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Doanh thu thuần (VNĐ)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bảng P&L chi tiết 4 Kênh'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#172554'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

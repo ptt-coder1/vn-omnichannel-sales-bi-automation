@@ -1,0 +1,204 @@
+table 'Đơn hàng chi tiết'
+	isHidden
+	lineageTag: 9ffc0ed3-1d67-4f4a-83ba-9c3076eab804
+
+	column 'Mã đơn hàng'
+		dataType: string
+		isHidden
+		lineageTag: 83be0b4d-06dc-4b1a-99ec-3cf26ba08765
+		summarizeBy: none
+		sourceColumn: Mã đơn hàng
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ngày đặt hàng'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 19104a74-0965-40ef-b439-dcbfdd09a7a5
+		summarizeBy: none
+		sourceColumn: Ngày đặt hàng
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Mã sản phẩm (SKU)'
+		dataType: string
+		isHidden
+		lineageTag: ec2db3be-6569-4a21-b263-8f48d1db271f
+		summarizeBy: none
+		sourceColumn: Mã sản phẩm (SKU)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mã khách hàng'
+		dataType: string
+		isHidden
+		lineageTag: e4745542-f3fa-466b-b0ae-4d0ab6f2349f
+		summarizeBy: none
+		sourceColumn: Mã khách hàng
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mã cửa hàng'
+		dataType: string
+		isHidden
+		lineageTag: cdf68e20-9a0b-40fe-a4dd-d2e94336f542
+		summarizeBy: none
+		sourceColumn: Mã cửa hàng
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kênh bán'
+		dataType: string
+		isHidden
+		lineageTag: da15843a-6d7b-40a0-af2e-85a6ee1b4a96
+		summarizeBy: none
+		sourceColumn: Kênh bán
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Khu vực giao hàng'
+		dataType: string
+		isHidden
+		lineageTag: 668f5737-ecbc-4094-873c-1f0db27187b4
+		summarizeBy: none
+		sourceColumn: Khu vực giao hàng
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phương thức thanh toán'
+		dataType: string
+		isHidden
+		lineageTag: 5adc2b34-c1a8-4ffd-989c-c83b7f9e49e4
+		summarizeBy: none
+		sourceColumn: Phương thức thanh toán
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Đơn hoàn thành'
+		dataType: string
+		isHidden
+		lineageTag: 65282773-1db6-4fc6-90aa-cbbc677571e7
+		summarizeBy: none
+		sourceColumn: Đơn hoàn thành
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Đơn hủy/hoàn'
+		dataType: string
+		isHidden
+		lineageTag: ddeb8880-a91f-4105-b1f9-38f06cb24ab5
+		summarizeBy: none
+		sourceColumn: Đơn hủy/hoàn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Doanh số gộp GMV (VNĐ)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3e961f21-ae4c-49de-af89-3af686f32851
+		summarizeBy: sum
+		sourceColumn: Doanh số gộp GMV (VNĐ)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tiền chiết khấu (VNĐ)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f3673238-f50e-4064-88e9-acb505f95d54
+		summarizeBy: sum
+		sourceColumn: Tiền chiết khấu (VNĐ)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phí sàn (VNĐ)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d6c34a24-6370-4970-983e-f0a020b13338
+		summarizeBy: sum
+		sourceColumn: Phí sàn (VNĐ)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Doanh thu thuần thực nhận (VNĐ)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1b3febc9-8223-46b5-9da5-380528f850a0
+		summarizeBy: sum
+		sourceColumn: Doanh thu thuần thực nhận (VNĐ)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lợi nhuận gộp (VNĐ)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 75c40553-49d1-4aef-b65b-057a4768fadc
+		summarizeBy: sum
+		sourceColumn: Lợi nhuận gộp (VNĐ)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lợi nhuận đóng góp (VNĐ)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fbe00ae0-9e73-4447-81d2-67fb597787b3
+		summarizeBy: sum
+		sourceColumn: Lợi nhuận đóng góp (VNĐ)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Đơn hàng chi tiết' = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("dsn=sales_vn_dwh", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "sales_vn_dwh", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "mart", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "vw_bi_don_hang", Kind = "View"]}[Data]
+				in
+				  #"Navigation 3"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

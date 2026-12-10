@@ -1,0 +1,95 @@
+table 'Danh mục Ngày'
+	lineageTag: 6f5544fc-13fb-4fe7-bf6f-05559b1d079b
+	dataCategory: Time
+
+	column Ngày
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 784d0507-39d6-4cf9-858e-c15d0217230e
+		summarizeBy: none
+		sourceColumn: Ngày
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Năm
+		dataType: int64
+		formatString: 0
+		lineageTag: cd8d7c30-1deb-48a5-ae3a-3cb06975a036
+		summarizeBy: none
+		sourceColumn: Năm
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tháng
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fd831a8-20c8-4d51-a6d0-ddc5c811c812
+		summarizeBy: none
+		sourceColumn: Tháng
+
+		annotation SummarizationSetBy = Automatic
+
+	column Năm-Tháng
+		dataType: string
+		lineageTag: 95f89215-8dcc-4c06-98ce-379c1dbd6af1
+		summarizeBy: none
+		sourceColumn: Năm-Tháng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Đầu tháng'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2495efcc-0026-431e-a9f1-0c552c64900f
+		summarizeBy: none
+		sourceColumn: Đầu tháng
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Cuối tuần'
+		dataType: string
+		lineageTag: c3f6279c-1251-425b-932c-d1d4ae28f0cf
+		summarizeBy: none
+		sourceColumn: Cuối tuần
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ngày đôi khuyến mãi'
+		dataType: string
+		lineageTag: df0b9b78-9b59-4d6a-9685-69ecc44a2776
+		summarizeBy: none
+		sourceColumn: Ngày đôi khuyến mãi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phân loại ngày' =
+			SWITCH(
+			    TRUE(),
+			    'Danh mục Ngày'[Ngày đôi khuyến mãi] IN { "1", "true", "t" }, "Ngày đôi (3/3..12/12)",
+			    'Danh mục Ngày'[Cuối tuần] IN { "1", "true", "t" }, "Cuối tuần (T7–CN)",
+			    "Ngày thường (T2–T6)"
+			)
+		dataType: string
+		lineageTag: 20000001-bbbb-4ccc-8ddd-000000000001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Danh mục Ngày' = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("dsn=sales_vn_dwh", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "sales_vn_dwh", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "mart", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "vw_bi_ngay", Kind = "View"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,48 @@
+table 'Cửa hàng'
+	lineageTag: cc3e3049-9dbe-41b5-a8bc-0992217617c0
+
+	column 'Mã cửa hàng'
+		dataType: string
+		lineageTag: ea5344a1-6f53-41bd-931f-12809f37553d
+		summarizeBy: none
+		sourceColumn: Mã cửa hàng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tên cửa hàng'
+		dataType: string
+		lineageTag: b3947e48-5c41-4fc3-b675-98b8f65fe360
+		summarizeBy: none
+		sourceColumn: Tên cửa hàng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tỉnh/Thành phố'
+		dataType: string
+		lineageTag: 6af4d436-fb46-47b9-897b-176b14be1326
+		summarizeBy: none
+		sourceColumn: Tỉnh/Thành phố
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loại hình'
+		dataType: string
+		lineageTag: e3f65d8c-2dac-4976-9413-c28c275dbd89
+		summarizeBy: none
+		sourceColumn: Loại hình
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cửa hàng' = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("dsn=sales_vn_dwh", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "sales_vn_dwh", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "mart", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "vw_bi_cua_hang", Kind = "View"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

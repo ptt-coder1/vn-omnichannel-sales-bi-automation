@@ -1,0 +1,176 @@
+createOrReplace
+
+	table _Measures
+
+		measure 'Tổng GMV (VNĐ)' = SUM('Đơn hàng chi tiết'[Doanh số gộp GMV (VNĐ)])
+			formatString: #,##0
+			displayFolder: 01. Doanh thu & Mục tiêu
+
+		measure 'Doanh thu thuần (VNĐ)' = SUM('Đơn hàng chi tiết'[Doanh thu thuần thực nhận (VNĐ)])
+			formatString: #,##0
+			displayFolder: 01. Doanh thu & Mục tiêu
+
+		measure 'Mục tiêu doanh thu (VNĐ)' = ```
+				CALCULATE(
+				    SUM('Mục tiêu doanh thu'[Mục tiêu doanh thu thuần (VNĐ)]),
+				    TREATAS(VALUES('Danh mục Ngày'[Đầu tháng]), 'Mục tiêu doanh thu'[Đầu tháng]),
+				    TREATAS(VALUES('Đơn hàng chi tiết'[Kênh bán]), 'Mục tiêu doanh thu'[Kênh bán]),
+				    TREATAS(VALUES('Đơn hàng chi tiết'[Khu vực giao hàng]), 'Mục tiêu doanh thu'[Khu vực])
+				)
+				```
+			formatString: #,##0
+			displayFolder: 01. Doanh thu & Mục tiêu
+
+		measure 'Tỷ lệ đạt mục tiêu %' = DIVIDE([Doanh thu thuần (VNĐ)], [Mục tiêu doanh thu (VNĐ)], BLANK())
+			formatString: 0.0%
+			displayFolder: 01. Doanh thu & Mục tiêu
+
+		measure 'Doanh thu cùng kỳ năm trước' = ```
+				CALCULATE(
+				    [Doanh thu thuần (VNĐ)],
+				    SAMEPERIODLASTYEAR('Danh mục Ngày'[Ngày])
+				)
+				```
+			formatString: #,##0
+			displayFolder: 01. Doanh thu & Mục tiêu
+
+		measure 'Tăng trưởng YoY %' = ```
+				DIVIDE(
+				    [Doanh thu thuần (VNĐ)] - [Doanh thu cùng kỳ năm trước],
+				    [Doanh thu cùng kỳ năm trước],
+				    BLANK()
+				)
+				```
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 01. Doanh thu & Mục tiêu
+
+		measure 'Tăng trưởng MoM %' = ```
+				VAR ThangTruoc =
+				    CALCULATE([Doanh thu thuần (VNĐ)], DATEADD('Danh mục Ngày'[Ngày], -1, MONTH))
+				RETURN
+				    DIVIDE([Doanh thu thuần (VNĐ)] - ThangTruoc, ThangTruoc, BLANK())
+				```
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 01. Doanh thu & Mục tiêu
+
+		measure 'Lợi nhuận gộp (VNĐ)' = SUM('Đơn hàng chi tiết'[Lợi nhuận gộp (VNĐ)])
+			formatString: #,##0
+			displayFolder: 02. Lợi nhuận & Chi phí
+
+		measure 'Biên lợi nhuận gộp %' = DIVIDE([Lợi nhuận gộp (VNĐ)], [Doanh thu thuần (VNĐ)], 0)
+			formatString: 0.00%
+			displayFolder: 02. Lợi nhuận & Chi phí
+
+		measure 'Lợi nhuận đóng góp (VNĐ)' = SUM('Đơn hàng chi tiết'[Lợi nhuận đóng góp (VNĐ)])
+			formatString: #,##0
+			displayFolder: 02. Lợi nhuận & Chi phí
+
+		measure 'Biên lợi nhuận đóng góp %' = DIVIDE([Lợi nhuận đóng góp (VNĐ)], [Doanh thu thuần (VNĐ)], 0)
+			formatString: 0.00%
+			displayFolder: 02. Lợi nhuận & Chi phí
+
+		measure 'Tỷ lệ chiết khấu %' = ```
+				DIVIDE(
+				    SUM('Đơn hàng chi tiết'[Tiền chiết khấu (VNĐ)]),
+				    [Tổng GMV (VNĐ)],
+				    0
+				)
+				```
+			formatString: 0.00%
+			displayFolder: 02. Lợi nhuận & Chi phí
+
+		measure 'Tỷ lệ phí sàn %' = ```
+				DIVIDE(
+				    SUM('Đơn hàng chi tiết'[Phí sàn (VNĐ)]),
+				    [Doanh thu thuần (VNĐ)],
+				    0
+				)
+				```
+			formatString: 0.00%
+			displayFolder: 02. Lợi nhuận & Chi phí
+
+		measure 'Tổng số đơn phát sinh' = DISTINCTCOUNT('Đơn hàng chi tiết'[Mã đơn hàng])
+			formatString: #,##0
+			displayFolder: 03. Đơn hàng & Khách hàng
+
+		measure 'Số đơn hoàn thành' = ```
+				CALCULATE(
+				    DISTINCTCOUNT('Đơn hàng chi tiết'[Mã đơn hàng]),
+				    'Đơn hàng chi tiết'[Đơn hoàn thành] = TRUE()
+				)
+				```
+			formatString: #,##0
+			displayFolder: 03. Đơn hàng & Khách hàng
+
+		measure 'Số đơn hủy/hoàn' = ```
+				CALCULATE(
+				    DISTINCTCOUNT('Đơn hàng chi tiết'[Mã đơn hàng]),
+				    'Đơn hàng chi tiết'[Đơn hủy/hoàn] = TRUE()
+				)
+				```
+			formatString: #,##0
+			displayFolder: 03. Đơn hàng & Khách hàng
+
+		measure 'Tỷ lệ hủy & hoàn hàng %' = DIVIDE([Số đơn hủy/hoàn], [Tổng số đơn phát sinh], 0)
+			formatString: 0.00%
+			displayFolder: 03. Đơn hàng & Khách hàng
+
+		measure 'Giá trị đơn trung bình AOV (VNĐ)' = DIVIDE([Doanh thu thuần (VNĐ)], [Số đơn hoàn thành], 0)
+			formatString: #,##0
+			displayFolder: 03. Đơn hàng & Khách hàng
+
+		measure 'Số khách hàng định danh' = ```
+				CALCULATE(
+				    DISTINCTCOUNT('Đơn hàng chi tiết'[Mã khách hàng]),
+				    'Đơn hàng chi tiết'[Đơn hoàn thành] = TRUE(),
+				    'Đơn hàng chi tiết'[Mã khách hàng] <> "KH_WALKIN"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 03. Đơn hàng & Khách hàng
+
+		measure 'Xếp hạng doanh thu SKU' = ```
+				IF(
+				    HASONEVALUE('Sản phẩm'[Mã sản phẩm (SKU)]),
+				    RANKX(ALLSELECTED('Sản phẩm'[Mã sản phẩm (SKU)]), [Doanh thu thuần (VNĐ)], , DESC, DENSE)
+				)
+				```
+			formatString: #,##0
+			displayFolder: 04. Xếp hạng & Cảnh báo
+
+		measure 'Màu cảnh báo biên lợi nhuận' = ```
+				SWITCH(
+				    TRUE(),
+				    [Biên lợi nhuận đóng góp %] < 0.08, "#DC2626",
+				    [Biên lợi nhuận đóng góp %] < 0.16, "#D97706",
+				    "#0D9488"
+				)
+				```
+			displayFolder: 04. Xếp hạng & Cảnh báo
+
+		measure 'Màu cảnh báo hủy/hoàn' = ```
+				SWITCH(
+				    TRUE(),
+				    [Tỷ lệ hủy & hoàn hàng %] >= 0.15, "#DC2626",
+				    [Tỷ lệ hủy & hoàn hàng %] >= 0.08, "#D97706",
+				    "#0D9488"
+				)
+				```
+			displayFolder: 04. Xếp hạng & Cảnh báo
+
+		measure 'Nhãn cập nhật dữ liệu' = "Dữ liệu cập nhật đến: " & FORMAT(MAX('Đơn hàng chi tiết'[Ngày đặt hàng]), "dd/MM/yyyy")
+			displayFolder: 04. Xếp hạng & Cảnh báo
+
+		column _Empty
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: _Empty
+
+		partition _Measures = m
+			mode: import
+			source =
+				let
+				    Source = Table.FromRows({}, {"_Empty"})
+				in
+				    Source

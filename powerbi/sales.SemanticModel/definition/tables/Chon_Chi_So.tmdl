@@ -1,0 +1,50 @@
+table Chon_Chi_So
+	lineageTag: ce875630-3137-47ac-a05e-8c72560fe6b3
+
+	column Chon_Chi_So
+		lineageTag: 1f70848a-3ee3-48ca-b8fd-df95d3e93b2b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Chon_Chi_So Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Chon_Chi_So Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chon_Chi_So Fields'
+		isHidden
+		lineageTag: edc856c2-9159-4274-b575-c6c0c2d38736
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Chon_Chi_So Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chon_Chi_So Order'
+		isHidden
+		formatString: 0
+		lineageTag: 6e9dbd1d-37b9-4013-b637-3c45aa5b9443
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Chon_Chi_So = calculated
+		mode: import
+		source =
+				{
+				    ("Doanh thu thuần (VNĐ)", NAMEOF('_Measures'[Doanh thu thuần (VNĐ)]), 0),
+				    ("Lợi nhuận gộp (VNĐ)", NAMEOF('_Measures'[Lợi nhuận gộp (VNĐ)]), 1),
+				    ("Biên lợi nhuận gộp %", NAMEOF('_Measures'[Biên lợi nhuận gộp %]), 2),
+				    ("Giá trị đơn trung bình AOV (VNĐ)", NAMEOF('_Measures'[Giá trị đơn trung bình AOV (VNĐ)]), 3)
+				}
+
+	annotation PBI_Id = 5a4349bcc90d45aeb2480669501d8d2d
+

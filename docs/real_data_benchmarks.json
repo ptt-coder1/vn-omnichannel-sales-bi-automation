@@ -1,0 +1,253 @@
+[
+  {
+    "file": "Vietnamese-E-commerce-Dataset__mebe_shopee.csv",
+    "rows": 2087,
+    "cols": [
+      "Unnamed: 0",
+      "id",
+      "cmt",
+      "giá",
+      "dịch_vụ",
+      "an_toàn",
+      "chất_lượng",
+      "ship",
+      "other",
+      "chính_hãng"
+    ],
+    "duplicate_rows": 0,
+    "duplicate_pct": 0.0,
+    "null_pct": {
+      "Unnamed: 0": 0.0,
+      "id": 0.0,
+      "cmt": 0.05,
+      "giá": 0.0,
+      "dịch_vụ": 0.0,
+      "an_toàn": 0.0,
+      "chất_lượng": 0.0,
+      "ship": 0.0,
+      "other": 0.0,
+      "chính_hãng": 0.0
+    },
+    "text_noise": {
+      "avg_title_len": 3.6,
+      "pct_with_promo_brackets": 0.0,
+      "pct_allcaps_prefix": 0.0,
+      "sample_titles": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "7"
+      ]
+    }
+  },
+  {
+    "file": "Vietnamese-E-commerce-Dataset__mebe_tiki.csv",
+    "rows": 2262,
+    "cols": [
+      "Unnamed: 0",
+      "id",
+      "text",
+      "aspect0",
+      "aspect1",
+      "aspect2",
+      "aspect3",
+      "aspect4",
+      "aspect5"
+    ],
+    "duplicate_rows": 0,
+    "duplicate_pct": 0.0,
+    "null_pct": {
+      "Unnamed: 0": 0.0,
+      "id": 0.0,
+      "text": 0.0,
+      "aspect0": 0.0,
+      "aspect1": 0.0,
+      "aspect2": 0.0,
+      "aspect3": 0.0,
+      "aspect4": 0.0,
+      "aspect5": 0.0
+    },
+    "text_noise": {
+      "avg_title_len": 3.7,
+      "pct_with_promo_brackets": 0.0,
+      "pct_allcaps_prefix": 0.0,
+      "sample_titles": [
+        "0",
+        "3",
+        "5",
+        "6",
+        "7"
+      ]
+    }
+  },
+  {
+    "file": "Vietnamese-E-commerce-Dataset__tech_shopee.csv",
+    "rows": 2465,
+    "cols": [
+      "Unnamed: 0",
+      "id",
+      "cmt",
+      "giá",
+      "dịch_vụ",
+      "ship",
+      "hiệu_năng",
+      "chính_hãng",
+      "cấu_hình",
+      "phụ_kiện",
+      "other",
+      "mẫu_mã"
+    ],
+    "duplicate_rows": 0,
+    "duplicate_pct": 0.0,
+    "null_pct": {
+      "Unnamed: 0": 0.0,
+      "id": 0.0,
+      "cmt": 0.0,
+      "giá": 0.0,
+      "dịch_vụ": 0.0,
+      "ship": 0.0,
+      "hiệu_năng": 0.0,
+      "chính_hãng": 0.0,
+      "cấu_hình": 0.0,
+      "phụ_kiện": 0.0,
+      "other": 0.0,
+      "mẫu_mã": 0.0
+    },
+    "text_noise": {
+      "avg_title_len": 3.7,
+      "pct_with_promo_brackets": 0.0,
+      "pct_allcaps_prefix": 0.0,
+      "sample_titles": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  {
+    "file": "shopee-products.csv",
+    "rows": 1000,
+    "cols": [
+      "url",
+      "id",
+      "title",
+      "sold",
+      "rating",
+      "reviews",
+      "initial_price",
+      "final_price",
+      "currency",
+      "stock",
+      "favorite",
+      "image",
+      "video",
+      "seller_name",
+      "shop_url",
+      "breadcrumb",
+      "Product Specifications",
+      "Product Description",
+      "seller_rating",
+      "seller_products",
+      "seller_chats_responded_percentage",
+      "seller_chat_time_reply",
+      "seller_joined_date",
+      "seller_followers",
+      "variations",
+      "domain",
+      "brand",
+      "category_id",
+      "flash_sale",
+      "flash_sale_time",
+      "product_variation",
+      "gmv_cal",
+      "category_url",
+      "vouchers",
+      "is_available",
+      "seller_id",
+      "product_ratings"
+    ],
+    "duplicate_rows": 0,
+    "duplicate_pct": 0.0,
+    "null_pct": {
+      "url": 0.0,
+      "id": 0.0,
+      "title": 0.0,
+      "sold": 0.0,
+      "rating": 0.0,
+      "reviews": 0.0,
+      "initial_price": 0.0,
+      "final_price": 0.0,
+      "currency": 0.0,
+      "stock": 87.9,
+      "favorite": 0.0,
+      "image": 0.0,
+      "video": 100.0,
+      "seller_name": 0.0,
+      "shop_url": 0.0,
+      "breadcrumb": 0.0,
+      "Product Specifications": 1.4,
+      "Product Description": 0.4,
+      "seller_rating": 0.0,
+      "seller_products": 0.0,
+      "seller_chats_responded_percentage": 0.0,
+      "seller_chat_time_reply": 60.4,
+      "seller_joined_date": 0.0,
+      "seller_followers": 0.0,
+      "variations": 0.0,
+      "domain": 0.0,
+      "brand": 77.6,
+      "category_id": 0.0,
+      "flash_sale": 0.0,
+      "flash_sale_time": 96.7,
+      "product_variation": 0.0,
+      "gmv_cal": 0.0,
+      "category_url": 0.0,
+      "vouchers": 75.7,
+      "is_available": 100.0,
+      "seller_id": 100.0,
+      "product_ratings": 100.0
+    },
+    "currency_top5": {
+      "MXN": 238,
+      "CLP": 199,
+      "COP": 186,
+      "IDR": 99,
+      "THB": 87
+    },
+    "price_stats": {
+      "count": 66,
+      "min": 1000.0,
+      "p10": 24750.0,
+      "p25": 113700.0,
+      "median": 191500.0,
+      "mean": 3398188.742424242,
+      "p75": 1088000.0,
+      "p90": 7484500.0,
+      "p99": 53843499.9999996,
+      "max": 100000000.0,
+      "skewness": 6.786687645581703
+    },
+    "discount_stats": {
+      "pct_discounted": 34.2,
+      "pct_negative_discount_anomaly": 0.0,
+      "median_discount_when_pos": 40.5,
+      "mean_discount_when_pos": 37.93,
+      "p90_discount_when_pos": 62.86
+    },
+    "text_noise": {
+      "avg_title_len": 93.1,
+      "pct_with_promo_brackets": 7.1,
+      "pct_allcaps_prefix": 18.9,
+      "sample_titles": [
+        "Camisa Denim Top Retro Mujer Estilo Hong Kong Tie Tencel Principios Otoño Slim-Fit Nuevo Pequeña",
+        "Sylvanian Families Happy Breakfast toy set Chica Simulación Casa De Juegos Accesorios Muñecas Regalos De Cumpleaños De Los Niños 5444 (F) K512 Juego De Juguetes Para",
+        "Dispositivo De Rescate Para Adultos Y Niños Portátil De Primeros Auxilios Asfixia Con 2 Máscaras",
+        "(CUCI GUDANG) Sprei Batangan Ukuran 180x200 Bahan Katun Halus Anti Luntur Seperai Saja Queen 160x200 Single 120x200 Termurah & Terlaris",
+        "Hombres MAAP Worlds Pro Hex Jersey De Manga Corta Ciclismo Racing Downhill Polera De 2023"
+      ]
+    }
+  }
+]

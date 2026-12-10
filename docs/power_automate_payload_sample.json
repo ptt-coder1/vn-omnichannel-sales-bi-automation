@@ -1,0 +1,16 @@
+{
+  "pipeline_name": "VN_Sales_Daily_Automation",
+  "run_timestamp": "2026-12-10 20:37:28",
+  "qa_status": "PASS",
+  "should_refresh_powerbi": true,
+  "max_order_date": "2026-12-10",
+  "clean_mart_rows": 651042,
+  "quarantine_rows": 1741,
+  "net_revenue_2026_b": 269.2,
+  "contribution_profit_2026_b": 35.4,
+  "contribution_margin_2026_pct": 13.1,
+  "tiktok_cancel_rate_pct": 20.5,
+  "pos_loss_store_count": 2,
+  "has_alert": true,
+  "alert_summary": "POS H2/2026 lo gop: ST04 (Đà Nẵng: -10.9%), ST07 (Cần Thơ: -10.8%) | TikTok Shop huy/hoan cao: 20.5%"
+}

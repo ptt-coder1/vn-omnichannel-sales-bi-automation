@@ -1,0 +1,26 @@
+# === SECRETS (NEVER COMMIT!) ===
+.env
+*.pem
+*.key
+
+# === GENERATED RAW & BENCHMARK DATA (~98 MB) ===
+data/
+reference_github/
+
+# === RUNTIME LOGS ===
+logs/
+*.log
+
+# === POWER BI BINARY CACHES & BACKUPS (Keep clean .pbip / TMDL / PBIR!) ===
+powerbi/*.pbix
+powerbi/sales.Report_backup/
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# === PYTHON & OS ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

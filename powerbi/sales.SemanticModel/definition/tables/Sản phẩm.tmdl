@@ -1,0 +1,48 @@
+table 'Sản phẩm'
+	lineageTag: 2fbb1f33-0721-4cca-8550-eed76ceb96dd
+
+	column 'Mã sản phẩm (SKU)'
+		dataType: string
+		lineageTag: 718e162c-1e18-4c1a-9160-e99df7443d25
+		summarizeBy: none
+		sourceColumn: Mã sản phẩm (SKU)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tên sản phẩm'
+		dataType: string
+		lineageTag: e4aa29a0-1497-4ee9-b0fd-460688bf0ffa
+		summarizeBy: none
+		sourceColumn: Tên sản phẩm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ngành hàng'
+		dataType: string
+		lineageTag: d7d3eb5b-e5e9-4965-a640-2bf29656d184
+		summarizeBy: none
+		sourceColumn: Ngành hàng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Giá vốn nội suy'
+		dataType: string
+		lineageTag: 6c7f6de0-1944-43b3-895c-d8144b0c5eec
+		summarizeBy: none
+		sourceColumn: Giá vốn nội suy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sản phẩm' = m
+		mode: import
+		source =
+				let
+				  Source = Odbc.DataSource("dsn=sales_vn_dwh", [HierarchicalNavigation = true]),
+				  #"Navigation 1" = Source{[Name = "sales_vn_dwh", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "mart", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "vw_bi_san_pham", Kind = "View"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

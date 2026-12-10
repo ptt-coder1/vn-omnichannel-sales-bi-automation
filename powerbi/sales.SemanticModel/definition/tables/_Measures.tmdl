@@ -1,0 +1,302 @@
+table _Measures
+	lineageTag: b6f7fd0f-449d-4bd0-bcd8-107f04cc0902
+
+	measure 'Tổng GMV (VNĐ)' = SUM('Đơn hàng chi tiết'[Doanh số gộp GMV (VNĐ)])
+		formatString: #,##0,,,.0"B"
+		displayFolder: 01. Doanh thu & Mục tiêu
+		lineageTag: 2d3fc8b6-5585-48ea-8b9b-a6be54fd84aa
+
+	measure 'Doanh thu thuần (VNĐ)' = SUM('Đơn hàng chi tiết'[Doanh thu thuần thực nhận (VNĐ)])
+		formatString: #,##0,,,.0"B"
+		displayFolder: 01. Doanh thu & Mục tiêu
+		lineageTag: bea8015b-0f77-4d52-b7e7-bc6f254a0292
+
+	measure 'Mục tiêu doanh thu (VNĐ)' =
+			CALCULATE(
+			    SUM('Mục tiêu doanh thu'[Mục tiêu doanh thu thuần (VNĐ)]),
+			    TREATAS(VALUES('Danh mục Ngày'[Đầu tháng]), 'Mục tiêu doanh thu'[Đầu tháng]),
+			    TREATAS(VALUES('Đơn hàng chi tiết'[Kênh bán]), 'Mục tiêu doanh thu'[Kênh bán]),
+			    TREATAS(VALUES('Đơn hàng chi tiết'[Khu vực giao hàng]), 'Mục tiêu doanh thu'[Khu vực])
+			)
+		formatString: #,##0,,,.0"B"
+		displayFolder: 01. Doanh thu & Mục tiêu
+		lineageTag: a51e9f98-4708-4241-9dae-c05d8855cbac
+
+	measure 'Tỷ lệ đạt mục tiêu %' = DIVIDE([Doanh thu thuần (VNĐ)], [Mục tiêu doanh thu (VNĐ)], BLANK())
+		formatString: 0.0%
+		displayFolder: 01. Doanh thu & Mục tiêu
+		lineageTag: e03375b9-f615-4837-bd51-0610e9b3fe0e
+
+	measure 'Doanh thu cùng kỳ năm trước' =
+			CALCULATE(
+			    [Doanh thu thuần (VNĐ)],
+			    SAMEPERIODLASTYEAR('Danh mục Ngày'[Ngày])
+			)
+		formatString: #,##0,,,.0"B"
+		displayFolder: 01. Doanh thu & Mục tiêu
+		lineageTag: 625b226f-0b8f-4f9e-bdd6-2233b27da32b
+
+	measure 'Tăng trưởng YoY %' =
+			DIVIDE(
+			    [Doanh thu thuần (VNĐ)] - [Doanh thu cùng kỳ năm trước],
+			    [Doanh thu cùng kỳ năm trước],
+			    BLANK()
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Doanh thu & Mục tiêu
+		lineageTag: f2e51361-a95f-461d-93bb-3be6f623e066
+
+	measure 'Tăng trưởng MoM %' =
+			VAR ThangTruoc =
+			    CALCULATE([Doanh thu thuần (VNĐ)], DATEADD('Danh mục Ngày'[Ngày], -1, MONTH))
+			RETURN
+			    DIVIDE([Doanh thu thuần (VNĐ)] - ThangTruoc, ThangTruoc, BLANK())
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Doanh thu & Mục tiêu
+		lineageTag: 8e6668c9-aba7-42a3-9e8e-7885c30ec693
+
+	measure 'Lợi nhuận gộp (VNĐ)' = SUM('Đơn hàng chi tiết'[Lợi nhuận gộp (VNĐ)])
+		formatString: #,##0,,,.0"B"
+		displayFolder: 02. Lợi nhuận & Chi phí
+		lineageTag: c713c739-ffda-4b63-8256-dce8ec80e5ea
+
+	measure 'Biên lợi nhuận gộp %' = DIVIDE([Lợi nhuận gộp (VNĐ)], [Doanh thu thuần (VNĐ)], 0)
+		formatString: 0.0%
+		displayFolder: 02. Lợi nhuận & Chi phí
+		lineageTag: 238d7725-8f37-41d6-9155-abcf302f9086
+
+	measure 'Lợi nhuận đóng góp (VNĐ)' = SUM('Đơn hàng chi tiết'[Lợi nhuận đóng góp (VNĐ)])
+		formatString: #,##0,,,.0"B"
+		displayFolder: 02. Lợi nhuận & Chi phí
+		lineageTag: aa4bf465-5ea8-46a4-9a4c-d85c82d6a919
+
+	measure 'Biên lợi nhuận đóng góp %' = DIVIDE([Lợi nhuận đóng góp (VNĐ)], [Doanh thu thuần (VNĐ)], 0)
+		formatString: 0.0%
+		displayFolder: 02. Lợi nhuận & Chi phí
+		lineageTag: d5708e95-60f8-4fcd-93dc-ab0744982e8f
+
+	measure 'Tỷ lệ chiết khấu %' =
+			DIVIDE(
+			    SUM('Đơn hàng chi tiết'[Tiền chiết khấu (VNĐ)]),
+			    [Tổng GMV (VNĐ)],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: 02. Lợi nhuận & Chi phí
+		lineageTag: 4a71db4c-6ce8-476c-a387-44207d8b43ac
+
+	measure 'Tỷ lệ phí sàn %' =
+			DIVIDE(
+			    SUM('Đơn hàng chi tiết'[Phí sàn (VNĐ)]),
+			    [Doanh thu thuần (VNĐ)],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: 02. Lợi nhuận & Chi phí
+		lineageTag: 8828e848-a719-488a-9d1f-9688b47677c3
+
+	measure 'Tổng số đơn phát sinh' = DISTINCTCOUNT('Đơn hàng chi tiết'[Mã đơn hàng])
+		formatString: #,##0
+		displayFolder: 03. Đơn hàng & Khách hàng
+		lineageTag: 7e87d6b8-2a0c-47d5-a729-3867a639235b
+
+	measure 'Số đơn hoàn thành' =
+			CALCULATE(
+			    DISTINCTCOUNT('Đơn hàng chi tiết'[Mã đơn hàng]),
+			    'Đơn hàng chi tiết'[Đơn hoàn thành] IN { "1", "true", "t" }
+			)
+		formatString: #,##0
+		displayFolder: 03. Đơn hàng & Khách hàng
+		lineageTag: d7401b7d-d794-4af1-8418-debf1592d3a3
+
+	measure 'Số đơn hủy/hoàn' =
+			CALCULATE(
+			    DISTINCTCOUNT('Đơn hàng chi tiết'[Mã đơn hàng]),
+			    'Đơn hàng chi tiết'[Đơn hủy/hoàn] IN { "1", "true", "t" }
+			)
+		formatString: #,##0
+		displayFolder: 03. Đơn hàng & Khách hàng
+		lineageTag: 36d5efb2-c785-40e2-a17c-b13e624c1f75
+
+	measure 'Tỷ lệ hủy & hoàn hàng %' = DIVIDE([Số đơn hủy/hoàn], [Tổng số đơn phát sinh], 0)
+		formatString: 0.0%
+		displayFolder: 03. Đơn hàng & Khách hàng
+		lineageTag: 81532dfd-37e1-432b-b6b9-c2045d23d4a8
+
+	measure 'Giá trị đơn trung bình AOV (VNĐ)' = DIVIDE([Doanh thu thuần (VNĐ)], [Số đơn hoàn thành], 0)
+		formatString: #,##0,,.0"M"
+		displayFolder: 03. Đơn hàng & Khách hàng
+		lineageTag: 6f2695c0-dc1a-4bb7-b2c9-c8a2505d2c93
+
+	measure 'Số khách hàng định danh' =
+			CALCULATE(
+			    DISTINCTCOUNT('Đơn hàng chi tiết'[Mã khách hàng]),
+			    'Đơn hàng chi tiết'[Đơn hoàn thành] IN { "1", "true", "t" },
+			    'Đơn hàng chi tiết'[Mã khách hàng] <> "KH_WALKIN"
+			)
+		formatString: #,##0
+		displayFolder: 03. Đơn hàng & Khách hàng
+		lineageTag: d185a62f-0e75-43f2-9e44-58a070e1fc71
+
+	measure 'Xếp hạng doanh thu SKU' =
+			IF(
+			    HASONEVALUE('Sản phẩm'[Mã sản phẩm (SKU)]),
+			    RANKX(ALLSELECTED('Sản phẩm'[Mã sản phẩm (SKU)]), [Doanh thu thuần (VNĐ)], , DESC, DENSE)
+			)
+		formatString: #,##0
+		displayFolder: 04. Xếp hạng & Cảnh báo
+		lineageTag: 31bdc3f0-dcb8-4487-a8e8-57d53cbe9870
+
+	measure 'Màu cảnh báo biên lợi nhuận' =
+			SWITCH(
+			    TRUE(),
+			    [Biên lợi nhuận đóng góp %] < 0.08, "#DC2626",
+			    [Biên lợi nhuận đóng góp %] < 0.16, "#D97706",
+			    "#0D9488"
+			)
+		displayFolder: 04. Xếp hạng & Cảnh báo
+		lineageTag: 67f4f21d-bffa-40cf-9504-34ca4bd256e8
+
+	measure 'Màu cảnh báo hủy/hoàn' =
+			SWITCH(
+			    TRUE(),
+			    [Tỷ lệ hủy & hoàn hàng %] >= 0.15, "#DC2626",
+			    [Tỷ lệ hủy & hoàn hàng %] >= 0.08, "#D97706",
+			    "#0D9488"
+			)
+		displayFolder: 04. Xếp hạng & Cảnh báo
+		lineageTag: 59280ed5-b540-4893-aaa1-96dc1957a226
+
+	measure 'Nhãn cập nhật dữ liệu' = FORMAT(MAX('Đơn hàng chi tiết'[Ngày đặt hàng]), "dd/MM/yyyy")
+		displayFolder: 04. Xếp hạng & Cảnh báo
+		lineageTag: 28b28b74-850b-4976-ae72-b289ec70d28c
+
+	measure KPI1_Delta_Text =
+			VAR YoY = [Tăng trưởng YoY %]
+			RETURN
+			    IF(
+			        ISBLANK(YoY),
+			        "GMV: " & FORMAT([Tổng GMV (VNĐ)], "#,##0,,,.0""B"""),
+			        IF(YoY >= 0, "▲ +", "▼ ") & FORMAT(YoY, "0.0%") & " vs năm trước"
+			    )
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000001
+
+	measure KPI1_Delta_Color =
+			VAR YoY = [Tăng trưởng YoY %]
+			RETURN IF(ISBLANK(YoY), "#0D9488", IF(YoY >= 0, "#0D9488", "#DC2626"))
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000002
+
+	measure KPI2_Delta_Text = "Mục tiêu: " & FORMAT([Mục tiêu doanh thu (VNĐ)], "#,##0,,,.0""B""")
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000003
+
+	measure KPI2_Delta_Color =
+			SWITCH(
+			    TRUE(),
+			    [Tỷ lệ đạt mục tiêu %] >= 0.85, "#0D9488",
+			    [Tỷ lệ đạt mục tiêu %] >= 0.70, "#D97706",
+			    "#DC2626"
+			)
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000004
+
+	measure KPI3_Delta_Text =
+			VAR Cur = [Lợi nhuận đóng góp (VNĐ)]
+			VAR LY = CALCULATE([Lợi nhuận đóng góp (VNĐ)], SAMEPERIODLASTYEAR('Danh mục Ngày'[Ngày]))
+			VAR YoY = DIVIDE(Cur - LY, LY, BLANK())
+			RETURN
+			    IF(
+			        ISBLANK(YoY),
+			        "LN gộp: " & FORMAT([Lợi nhuận gộp (VNĐ)], "#,##0,,,.0""B"""),
+			        IF(YoY >= 0, "▲ +", "▼ ") & FORMAT(YoY, "0.0%") & " vs năm trước"
+			    )
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000005
+
+	measure KPI3_Delta_Color =
+			VAR Cur = [Lợi nhuận đóng góp (VNĐ)]
+			VAR LY = CALCULATE([Lợi nhuận đóng góp (VNĐ)], SAMEPERIODLASTYEAR('Danh mục Ngày'[Ngày]))
+			VAR YoY = DIVIDE(Cur - LY, LY, BLANK())
+			RETURN IF(ISBLANK(YoY), "#0D9488", IF(YoY >= 0, "#0D9488", "#DC2626"))
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000006
+
+	measure KPI4_Delta_Text =
+			VAR Cur = [Biên lợi nhuận đóng góp %]
+			VAR LY = CALCULATE([Biên lợi nhuận đóng góp %], SAMEPERIODLASTYEAR('Danh mục Ngày'[Ngày]))
+			VAR DiffPts = (Cur - LY) * 100
+			RETURN
+			    IF(
+			        ISBLANK(LY) || LY = 0,
+			        "Biên gộp: " & FORMAT([Biên lợi nhuận gộp %], "0.0%"),
+			        IF(DiffPts >= 0, "▲ +", "▼ ") & FORMAT(DiffPts, "0.0") & " đ% vs năm trước"
+			    )
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000007
+
+	measure KPI4_Delta_Color =
+			VAR Cur = [Biên lợi nhuận đóng góp %]
+			VAR LY = CALCULATE([Biên lợi nhuận đóng góp %], SAMEPERIODLASTYEAR('Danh mục Ngày'[Ngày]))
+			RETURN IF(ISBLANK(LY) || LY = 0, "#0D9488", IF(Cur >= LY, "#0D9488", "#DC2626"))
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000008
+
+	measure KPI5_Delta_Text =
+			VAR Cur = [Tỷ lệ hủy & hoàn hàng %]
+			VAR LY = CALCULATE([Tỷ lệ hủy & hoàn hàng %], SAMEPERIODLASTYEAR('Danh mục Ngày'[Ngày]))
+			VAR DiffPts = (Cur - LY) * 100
+			RETURN
+			    IF(
+			        ISBLANK(LY) || LY = 0,
+			        FORMAT([Số đơn hủy/hoàn], "#,##0") & " đơn hủy/hoàn",
+			        IF(DiffPts >= 0, "▲ +", "▼ ") & FORMAT(DiffPts, "0.0") & " đ% vs năm trước"
+			    )
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000009
+
+	measure KPI5_Delta_Color =
+			VAR Cur = [Tỷ lệ hủy & hoàn hàng %]
+			VAR LY = CALCULATE([Tỷ lệ hủy & hoàn hàng %], SAMEPERIODLASTYEAR('Danh mục Ngày'[Ngày]))
+			RETURN IF(ISBLANK(LY) || LY = 0, IF(Cur >= 0.09, "#DC2626", "#D97706"), IF(Cur > LY, "#DC2626", "#0D9488"))
+		displayFolder: 05. KPI Delta Cards
+		lineageTag: 10000001-aaaa-4bbb-8ccc-000000000010
+
+	measure 'Chỉ số ngành hàng đã chọn' =
+			SWITCH(
+			    SELECTEDVALUE('Chon_Chi_So'[Chon_Chi_So Order], 0),
+			    0, [Doanh thu thuần (VNĐ)],
+			    1, [Lợi nhuận gộp (VNĐ)],
+			    2, [Biên lợi nhuận gộp %],
+			    3, [Giá trị đơn trung bình AOV (VNĐ)],
+			    [Doanh thu thuần (VNĐ)]
+			)
+		displayFolder: 04. Xếp hạng & Cảnh báo
+		lineageTag: 9f44d2a1-7a5c-4b11-a21c-3f0021c88b99
+
+		formatStringDefinition =
+				SWITCH(
+				    SELECTEDVALUE('Chon_Chi_So'[Chon_Chi_So Order], 0),
+				    0, "#,##0,,,.0""B""",
+				    1, "#,##0,,,.0""B""",
+				    2, "0.0%",
+				    3, "#,##0,,.0""M""",
+				    "#,##0,,,.0""B"""
+				)
+
+	column _Empty
+		dataType: string
+		isHidden
+		lineageTag: e8672711-b296-479c-8d45-c467b43d41ba
+		summarizeBy: none
+		sourceColumn: _Empty
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows({}, {"_Empty"})
+				in
+				    Source
+

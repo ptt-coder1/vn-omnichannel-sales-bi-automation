@@ -1,0 +1,121 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 334.24658579369111,
+        "y": 203.42465753424656
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.20413330133204,
+            "y": 176.21276718336082
+          },
+          "nodeIndex": "Đơn hàng chi tiết",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3718807637092,
+            "y": 211.33180133291819
+          },
+          "nodeIndex": "Danh mục Ngày",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 610.95328520317275,
+            "y": 0
+          },
+          "nodeIndex": "Sản phẩm",
+          "nodeLineageTag": "2fbb1f33-0721-4cca-8550-eed76ceb96dd",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 372.87584714621653
+          },
+          "nodeIndex": "Khách hàng",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.37188076370921,
+            "y": 444.66360266583632
+          },
+          "nodeIndex": "Cửa hàng",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852.3718807637091,
+            "y": 247.33180133291819
+          },
+          "nodeIndex": "Mục tiêu doanh thu",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1370.3718807637092,
+            "y": 160.33180133291819
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "b6f7fd0f-449d-4bd0-bcd8-107f04cc0902",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1604.3718807637092,
+            "y": 234.33180133291819
+          },
+          "nodeIndex": "Chon_Chi_So",
+          "nodeLineageTag": "ce875630-3137-47ac-a05e-8c72560fe6b3",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 97.333333333333343,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

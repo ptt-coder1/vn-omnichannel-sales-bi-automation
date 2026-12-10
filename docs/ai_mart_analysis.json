@@ -1,0 +1,921 @@
+{
+  "data_quality": {
+    "total_raw_rows": 660615,
+    "rows_after_dedup": 652783,
+    "duplicate_rows_removed": 7832,
+    "quarantine_rows": 1741,
+    "clean_mart_rows": 651042,
+    "products_with_imputed_cost": 6,
+    "min_order_date": "2025-01-01T00:00:00.000",
+    "max_order_date": "2026-12-10T00:00:00.000",
+    "checked_at": "2026-12-10T13:36:56.736Z"
+  },
+  "quarantine_breakdown": [
+    {
+      "quarantine_reason": "NON_POSITIVE_PRICE",
+      "row_count": 652
+    },
+    {
+      "quarantine_reason": "NON_POSITIVE_QTY",
+      "row_count": 652
+    },
+    {
+      "quarantine_reason": "DISCOUNT_EXCEEDS_GROSS",
+      "row_count": 437
+    }
+  ],
+  "yearly_summary": [
+    {
+      "year": 2025,
+      "line_items": 319567,
+      "total_orders": 162865,
+      "completed_orders": 149721,
+      "cancel_return_orders": 13144,
+      "gmv_vnd": "326967417500",
+      "net_revenue_vnd": "273094682500",
+      "gross_profit_vnd": "54675152500",
+      "contribution_profit_vnd": "42398345500",
+      "discount_vnd": "32310447500",
+      "target_revenue_vnd": "307443000000"
+    },
+    {
+      "year": 2026,
+      "line_items": 331475,
+      "total_orders": 168860,
+      "completed_orders": 152554,
+      "cancel_return_orders": 16306,
+      "gmv_vnd": "337111981500",
+      "net_revenue_vnd": "269201210500",
+      "gross_profit_vnd": "49238169500",
+      "contribution_profit_vnd": "35362568500",
+      "discount_vnd": "39997158000",
+      "target_revenue_vnd": "378278000000"
+    }
+  ],
+  "monthly_trend": [
+    {
+      "year": 2025,
+      "year_month": "2025-01",
+      "completed_orders": 16143,
+      "net_revenue_vnd": "29532188500",
+      "target_revenue_vnd": "32401000000",
+      "gross_profit_vnd": "6024442000",
+      "contribution_profit_vnd": "4740137000",
+      "contribution_margin_pct": "16.05"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-02",
+      "completed_orders": 8731,
+      "net_revenue_vnd": "15801144500",
+      "target_revenue_vnd": "21120000000",
+      "gross_profit_vnd": "3170941500",
+      "contribution_profit_vnd": "2459015500",
+      "contribution_margin_pct": "15.56"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-03",
+      "completed_orders": 12121,
+      "net_revenue_vnd": "22545548000",
+      "target_revenue_vnd": "24000000000",
+      "gross_profit_vnd": "4494842500",
+      "contribution_profit_vnd": "3476366500",
+      "contribution_margin_pct": "15.42"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-04",
+      "completed_orders": 11378,
+      "net_revenue_vnd": "21757671500",
+      "target_revenue_vnd": "24000000000",
+      "gross_profit_vnd": "4321049000",
+      "contribution_profit_vnd": "3351497500",
+      "contribution_margin_pct": "15.40"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-05",
+      "completed_orders": 11962,
+      "net_revenue_vnd": "22044302000",
+      "target_revenue_vnd": "24000000000",
+      "gross_profit_vnd": "4284981500",
+      "contribution_profit_vnd": "3275239000",
+      "contribution_margin_pct": "14.86"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-06",
+      "completed_orders": 11543,
+      "net_revenue_vnd": "20547027500",
+      "target_revenue_vnd": "24000000000",
+      "gross_profit_vnd": "4111332000",
+      "contribution_profit_vnd": "3184463000",
+      "contribution_margin_pct": "15.50"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-07",
+      "completed_orders": 10929,
+      "net_revenue_vnd": "19614453000",
+      "target_revenue_vnd": "21120000000",
+      "gross_profit_vnd": "3818370500",
+      "contribution_profit_vnd": "2917826500",
+      "contribution_margin_pct": "14.88"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-08",
+      "completed_orders": 11069,
+      "net_revenue_vnd": "20231301500",
+      "target_revenue_vnd": "24000000000",
+      "gross_profit_vnd": "4142519000",
+      "contribution_profit_vnd": "3236739500",
+      "contribution_margin_pct": "16.00"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-09",
+      "completed_orders": 11680,
+      "net_revenue_vnd": "20702385500",
+      "target_revenue_vnd": "24000000000",
+      "gross_profit_vnd": "4171494000",
+      "contribution_profit_vnd": "3237817000",
+      "contribution_margin_pct": "15.64"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-10",
+      "completed_orders": 11807,
+      "net_revenue_vnd": "21258606500",
+      "target_revenue_vnd": "24000000000",
+      "gross_profit_vnd": "4257381000",
+      "contribution_profit_vnd": "3308468500",
+      "contribution_margin_pct": "15.56"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-11",
+      "completed_orders": 15868,
+      "net_revenue_vnd": "29012643000",
+      "target_revenue_vnd": "32401000000",
+      "gross_profit_vnd": "5891054000",
+      "contribution_profit_vnd": "4597035500",
+      "contribution_margin_pct": "15.84"
+    },
+    {
+      "year": 2025,
+      "year_month": "2025-12",
+      "completed_orders": 16490,
+      "net_revenue_vnd": "30047411000",
+      "target_revenue_vnd": "32401000000",
+      "gross_profit_vnd": "5986745500",
+      "contribution_profit_vnd": "4613740000",
+      "contribution_margin_pct": "15.35"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-01",
+      "completed_orders": 18528,
+      "net_revenue_vnd": "33182095000",
+      "target_revenue_vnd": "39866000000",
+      "gross_profit_vnd": "6345968500",
+      "contribution_profit_vnd": "4644615000",
+      "contribution_margin_pct": "14.00"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-02",
+      "completed_orders": 9638,
+      "net_revenue_vnd": "17521042000",
+      "target_revenue_vnd": "25985000000",
+      "gross_profit_vnd": "3355388500",
+      "contribution_profit_vnd": "2463718500",
+      "contribution_margin_pct": "14.06"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-03",
+      "completed_orders": 13546,
+      "net_revenue_vnd": "24251681000",
+      "target_revenue_vnd": "29530000000",
+      "gross_profit_vnd": "4608060000",
+      "contribution_profit_vnd": "3400476500",
+      "contribution_margin_pct": "14.02"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-04",
+      "completed_orders": 13118,
+      "net_revenue_vnd": "23775867000",
+      "target_revenue_vnd": "29530000000",
+      "gross_profit_vnd": "4496447000",
+      "contribution_profit_vnd": "3267091500",
+      "contribution_margin_pct": "13.74"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-05",
+      "completed_orders": 13625,
+      "net_revenue_vnd": "23410644000",
+      "target_revenue_vnd": "29530000000",
+      "gross_profit_vnd": "4542842500",
+      "contribution_profit_vnd": "3379218000",
+      "contribution_margin_pct": "14.43"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-06",
+      "completed_orders": 12944,
+      "net_revenue_vnd": "22906582500",
+      "target_revenue_vnd": "29530000000",
+      "gross_profit_vnd": "4390652000",
+      "contribution_profit_vnd": "3215524500",
+      "contribution_margin_pct": "14.04"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-07",
+      "completed_orders": 12491,
+      "net_revenue_vnd": "20958505500",
+      "target_revenue_vnd": "25985000000",
+      "gross_profit_vnd": "3653280000",
+      "contribution_profit_vnd": "2525560000",
+      "contribution_margin_pct": "12.05"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-08",
+      "completed_orders": 12661,
+      "net_revenue_vnd": "23068616000",
+      "target_revenue_vnd": "29530000000",
+      "gross_profit_vnd": "3956591000",
+      "contribution_profit_vnd": "2752530000",
+      "contribution_margin_pct": "11.93"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-09",
+      "completed_orders": 12950,
+      "net_revenue_vnd": "22463946500",
+      "target_revenue_vnd": "29530000000",
+      "gross_profit_vnd": "3947673000",
+      "contribution_profit_vnd": "2783589000",
+      "contribution_margin_pct": "12.39"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-10",
+      "completed_orders": 13620,
+      "net_revenue_vnd": "23503210000",
+      "target_revenue_vnd": "29530000000",
+      "gross_profit_vnd": "4079475000",
+      "contribution_profit_vnd": "2870677500",
+      "contribution_margin_pct": "12.21"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-11",
+      "completed_orders": 17563,
+      "net_revenue_vnd": "30753019000",
+      "target_revenue_vnd": "39866000000",
+      "gross_profit_vnd": "5322723000",
+      "contribution_profit_vnd": "3699232500",
+      "contribution_margin_pct": "12.03"
+    },
+    {
+      "year": 2026,
+      "year_month": "2026-12",
+      "completed_orders": 1870,
+      "net_revenue_vnd": "3406002000",
+      "target_revenue_vnd": "39866000000",
+      "gross_profit_vnd": "539069000",
+      "contribution_profit_vnd": "360335500",
+      "contribution_margin_pct": "10.58"
+    }
+  ],
+  "channel_by_year": [
+    {
+      "year": 2025,
+      "channel": "POS",
+      "total_orders": 50708,
+      "completed_orders": 49732,
+      "cancel_return_orders": 976,
+      "cancel_return_rate_pct": "1.92",
+      "gmv_vnd": "101971770000",
+      "net_revenue_vnd": "98789047000",
+      "gross_profit_vnd": "26232609500",
+      "contribution_profit_vnd": "26232609500",
+      "discount_rate_pct": "1.42",
+      "platform_fee_pct": "0.00",
+      "gross_margin_pct": "26.55",
+      "contribution_margin_pct": "26.55",
+      "aov_vnd": "1986428"
+    },
+    {
+      "year": 2025,
+      "channel": "Shopee",
+      "total_orders": 60075,
+      "completed_orders": 55302,
+      "cancel_return_orders": 4773,
+      "cancel_return_rate_pct": "7.95",
+      "gmv_vnd": "120328458000",
+      "net_revenue_vnd": "94404009500",
+      "gross_profit_vnd": "13779326500",
+      "contribution_profit_vnd": "6048034000",
+      "discount_rate_pct": "15.29",
+      "platform_fee_pct": "8.64",
+      "gross_margin_pct": "14.60",
+      "contribution_margin_pct": "6.41",
+      "aov_vnd": "1707063"
+    },
+    {
+      "year": 2025,
+      "channel": "Website",
+      "total_orders": 22796,
+      "completed_orders": 21346,
+      "cancel_return_orders": 1450,
+      "cancel_return_rate_pct": "6.36",
+      "gmv_vnd": "45716275000",
+      "net_revenue_vnd": "41520758500",
+      "gross_profit_vnd": "10471628500",
+      "contribution_profit_vnd": "9794500500",
+      "discount_rate_pct": "3.09",
+      "platform_fee_pct": "1.60",
+      "gross_margin_pct": "25.22",
+      "contribution_margin_pct": "23.59",
+      "aov_vnd": "1945131"
+    },
+    {
+      "year": 2025,
+      "channel": "TikTok Shop",
+      "total_orders": 29286,
+      "completed_orders": 23341,
+      "cancel_return_orders": 5945,
+      "cancel_return_rate_pct": "20.30",
+      "gmv_vnd": "58950914500",
+      "net_revenue_vnd": "38380867500",
+      "gross_profit_vnd": "4191588000",
+      "contribution_profit_vnd": "323201500",
+      "discount_rate_pct": "18.73",
+      "platform_fee_pct": "11.86",
+      "gross_margin_pct": "10.92",
+      "contribution_margin_pct": "0.84",
+      "aov_vnd": "1644354"
+    },
+    {
+      "year": 2026,
+      "channel": "Shopee",
+      "total_orders": 57515,
+      "completed_orders": 52927,
+      "cancel_return_orders": 4588,
+      "cancel_return_rate_pct": "7.98",
+      "gmv_vnd": "112932974000",
+      "net_revenue_vnd": "87948457500",
+      "gross_profit_vnd": "12826419000",
+      "contribution_profit_vnd": "5614736000",
+      "discount_rate_pct": "15.39",
+      "platform_fee_pct": "8.69",
+      "gross_margin_pct": "14.58",
+      "contribution_margin_pct": "6.38",
+      "aov_vnd": "1661694"
+    },
+    {
+      "year": 2026,
+      "channel": "POS",
+      "total_orders": 43778,
+      "completed_orders": 42860,
+      "cancel_return_orders": 918,
+      "cancel_return_rate_pct": "2.10",
+      "gmv_vnd": "87531422000",
+      "net_revenue_vnd": "82147618000",
+      "gross_profit_vnd": "19999215000",
+      "contribution_profit_vnd": "19999215000",
+      "discount_rate_pct": "4.39",
+      "platform_fee_pct": "0.00",
+      "gross_margin_pct": "24.35",
+      "contribution_margin_pct": "24.35",
+      "aov_vnd": "1916650"
+    },
+    {
+      "year": 2026,
+      "channel": "TikTok Shop",
+      "total_orders": 45599,
+      "completed_orders": 36270,
+      "cancel_return_orders": 9329,
+      "cancel_return_rate_pct": "20.46",
+      "gmv_vnd": "92800324000",
+      "net_revenue_vnd": "59674493000",
+      "gross_profit_vnd": "6418850000",
+      "contribution_profit_vnd": "400729500",
+      "discount_rate_pct": "18.77",
+      "platform_fee_pct": "12.00",
+      "gross_margin_pct": "10.76",
+      "contribution_margin_pct": "0.67",
+      "aov_vnd": "1645285"
+    },
+    {
+      "year": 2026,
+      "channel": "Website",
+      "total_orders": 21968,
+      "completed_orders": 20497,
+      "cancel_return_orders": 1471,
+      "cancel_return_rate_pct": "6.70",
+      "gmv_vnd": "43847261500",
+      "net_revenue_vnd": "39430642000",
+      "gross_profit_vnd": "9993685500",
+      "contribution_profit_vnd": "9347888000",
+      "discount_rate_pct": "3.10",
+      "platform_fee_pct": "1.62",
+      "gross_margin_pct": "25.34",
+      "contribution_margin_pct": "23.71",
+      "aov_vnd": "1923727"
+    }
+  ],
+  "pos_store_h1_vs_h2_2026": [
+    {
+      "store_id": "ST01",
+      "store_name": "Flagship Quận 1",
+      "province": "Hồ Chí Minh",
+      "half_year": "H1_2026",
+      "completed_orders": 5450,
+      "net_revenue_vnd": "10662889500",
+      "gross_profit_vnd": "2840431500",
+      "discount_rate_pct": "1.43",
+      "gross_margin_pct": "26.64"
+    },
+    {
+      "store_id": "ST01",
+      "store_name": "Flagship Quận 1",
+      "province": "Hồ Chí Minh",
+      "half_year": "H2_2026",
+      "completed_orders": 4741,
+      "net_revenue_vnd": "8942572000",
+      "gross_profit_vnd": "2397186500",
+      "discount_rate_pct": "1.51",
+      "gross_margin_pct": "26.81"
+    },
+    {
+      "store_id": "ST02",
+      "store_name": "Showroom Cầu Giấy",
+      "province": "Hà Nội",
+      "half_year": "H1_2026",
+      "completed_orders": 4675,
+      "net_revenue_vnd": "9444506000",
+      "gross_profit_vnd": "2505087000",
+      "discount_rate_pct": "1.47",
+      "gross_margin_pct": "26.52"
+    },
+    {
+      "store_id": "ST02",
+      "store_name": "Showroom Cầu Giấy",
+      "province": "Hà Nội",
+      "half_year": "H2_2026",
+      "completed_orders": 4085,
+      "net_revenue_vnd": "8069169500",
+      "gross_profit_vnd": "2140698500",
+      "discount_rate_pct": "1.60",
+      "gross_margin_pct": "26.53"
+    },
+    {
+      "store_id": "ST03",
+      "store_name": "Cửa hàng Bình Thạnh",
+      "province": "Hồ Chí Minh",
+      "half_year": "H1_2026",
+      "completed_orders": 3616,
+      "net_revenue_vnd": "7424336000",
+      "gross_profit_vnd": "1968835000",
+      "discount_rate_pct": "1.44",
+      "gross_margin_pct": "26.52"
+    },
+    {
+      "store_id": "ST03",
+      "store_name": "Cửa hàng Bình Thạnh",
+      "province": "Hồ Chí Minh",
+      "half_year": "H2_2026",
+      "completed_orders": 3138,
+      "net_revenue_vnd": "6609476500",
+      "gross_profit_vnd": "1745765500",
+      "discount_rate_pct": "1.25",
+      "gross_margin_pct": "26.41"
+    },
+    {
+      "store_id": "ST04",
+      "store_name": "Cửa hàng Hải Châu",
+      "province": "Đà Nẵng",
+      "half_year": "H1_2026",
+      "completed_orders": 2737,
+      "net_revenue_vnd": "5743725500",
+      "gross_profit_vnd": "1516758000",
+      "discount_rate_pct": "1.23",
+      "gross_margin_pct": "26.41"
+    },
+    {
+      "store_id": "ST04",
+      "store_name": "Cửa hàng Hải Châu",
+      "province": "Đà Nẵng",
+      "half_year": "H2_2026",
+      "completed_orders": 2395,
+      "net_revenue_vnd": "2950219500",
+      "gross_profit_vnd": "-320478000",
+      "discount_rate_pct": "35.13",
+      "gross_margin_pct": "-10.86"
+    },
+    {
+      "store_id": "ST05",
+      "store_name": "Showroom Hoàn Kiếm",
+      "province": "Hà Nội",
+      "half_year": "H1_2026",
+      "completed_orders": 2740,
+      "net_revenue_vnd": "4914604500",
+      "gross_profit_vnd": "1340730500",
+      "discount_rate_pct": "1.05",
+      "gross_margin_pct": "27.28"
+    },
+    {
+      "store_id": "ST05",
+      "store_name": "Showroom Hoàn Kiếm",
+      "province": "Hà Nội",
+      "half_year": "H2_2026",
+      "completed_orders": 2416,
+      "net_revenue_vnd": "4706280500",
+      "gross_profit_vnd": "1251487500",
+      "discount_rate_pct": "1.31",
+      "gross_margin_pct": "26.59"
+    },
+    {
+      "store_id": "ST06",
+      "store_name": "Cửa hàng Ngô Quyền",
+      "province": "Hải Phòng",
+      "half_year": "H1_2026",
+      "completed_orders": 1813,
+      "net_revenue_vnd": "3585786000",
+      "gross_profit_vnd": "954629500",
+      "discount_rate_pct": "1.61",
+      "gross_margin_pct": "26.62"
+    },
+    {
+      "store_id": "ST06",
+      "store_name": "Cửa hàng Ngô Quyền",
+      "province": "Hải Phòng",
+      "half_year": "H2_2026",
+      "completed_orders": 1599,
+      "net_revenue_vnd": "3256602000",
+      "gross_profit_vnd": "862414500",
+      "discount_rate_pct": "1.60",
+      "gross_margin_pct": "26.48"
+    },
+    {
+      "store_id": "ST07",
+      "store_name": "Cửa hàng Ninh Kiều",
+      "province": "Cần Thơ",
+      "half_year": "H1_2026",
+      "completed_orders": 1833,
+      "net_revenue_vnd": "3820099000",
+      "gross_profit_vnd": "1013933000",
+      "discount_rate_pct": "1.36",
+      "gross_margin_pct": "26.54"
+    },
+    {
+      "store_id": "ST07",
+      "store_name": "Cửa hàng Ninh Kiều",
+      "province": "Cần Thơ",
+      "half_year": "H2_2026",
+      "completed_orders": 1622,
+      "net_revenue_vnd": "2017351500",
+      "gross_profit_vnd": "-218264000",
+      "discount_rate_pct": "34.95",
+      "gross_margin_pct": "-10.82"
+    }
+  ],
+  "category_by_year": [
+    {
+      "year": 2025,
+      "category": "Thiết Bị Điện Gia Dụng",
+      "active_skus": 28,
+      "completed_lines": 24250,
+      "completed_orders": 22732,
+      "net_revenue_vnd": "168930343000",
+      "gross_profit_vnd": "27100038000",
+      "gross_margin_pct": "16.04",
+      "aov_vnd": "7431389"
+    },
+    {
+      "year": 2025,
+      "category": "Công Nghệ & Âm Thanh",
+      "active_skus": 37,
+      "completed_lines": 24665,
+      "completed_orders": 23150,
+      "net_revenue_vnd": "34156303000",
+      "gross_profit_vnd": "5254875000",
+      "gross_margin_pct": "15.38",
+      "aov_vnd": "1475434"
+    },
+    {
+      "year": 2025,
+      "category": "Thực Phẩm & Mẹ Bé",
+      "active_skus": 102,
+      "completed_lines": 137304,
+      "completed_orders": 97976,
+      "net_revenue_vnd": "31107998500",
+      "gross_profit_vnd": "6716662000",
+      "gross_margin_pct": "21.59",
+      "aov_vnd": "317506"
+    },
+    {
+      "year": 2025,
+      "category": "Thời Trang & Giày Dép",
+      "active_skus": 104,
+      "completed_lines": 32812,
+      "completed_orders": 30194,
+      "net_revenue_vnd": "13876976000",
+      "gross_profit_vnd": "5204012000",
+      "gross_margin_pct": "37.50",
+      "aov_vnd": "459594"
+    },
+    {
+      "year": 2025,
+      "category": "Sắc Đẹp",
+      "active_skus": 107,
+      "completed_lines": 42489,
+      "completed_orders": 38129,
+      "net_revenue_vnd": "12561647500",
+      "gross_profit_vnd": "5861129000",
+      "gross_margin_pct": "46.66",
+      "aov_vnd": "329451"
+    },
+    {
+      "year": 2025,
+      "category": "Thể Thao & Gia Dụng Nhỏ",
+      "active_skus": 72,
+      "completed_lines": 32481,
+      "completed_orders": 29889,
+      "net_revenue_vnd": "12461414500",
+      "gross_profit_vnd": "4538436500",
+      "gross_margin_pct": "36.42",
+      "aov_vnd": "416923"
+    },
+    {
+      "year": 2026,
+      "category": "Thiết Bị Điện Gia Dụng",
+      "active_skus": 28,
+      "completed_lines": 24559,
+      "completed_orders": 23062,
+      "net_revenue_vnd": "164667818000",
+      "gross_profit_vnd": "23339151000",
+      "gross_margin_pct": "14.17",
+      "aov_vnd": "7140223"
+    },
+    {
+      "year": 2026,
+      "category": "Công Nghệ & Âm Thanh",
+      "active_skus": 37,
+      "completed_lines": 25339,
+      "completed_orders": 23757,
+      "net_revenue_vnd": "34698143500",
+      "gross_profit_vnd": "4698804500",
+      "gross_margin_pct": "13.54",
+      "aov_vnd": "1460544"
+    },
+    {
+      "year": 2026,
+      "category": "Thực Phẩm & Mẹ Bé",
+      "active_skus": 102,
+      "completed_lines": 139345,
+      "completed_orders": 99495,
+      "net_revenue_vnd": "30962130000",
+      "gross_profit_vnd": "6149491500",
+      "gross_margin_pct": "19.86",
+      "aov_vnd": "311193"
+    },
+    {
+      "year": 2026,
+      "category": "Thời Trang & Giày Dép",
+      "active_skus": 104,
+      "completed_lines": 33722,
+      "completed_orders": 30912,
+      "net_revenue_vnd": "13904462500",
+      "gross_profit_vnd": "5020172000",
+      "gross_margin_pct": "36.10",
+      "aov_vnd": "449808"
+    },
+    {
+      "year": 2026,
+      "category": "Thể Thao & Gia Dụng Nhỏ",
+      "active_skus": 72,
+      "completed_lines": 33517,
+      "completed_orders": 30825,
+      "net_revenue_vnd": "12574359500",
+      "gross_profit_vnd": "4401115500",
+      "gross_margin_pct": "35.00",
+      "aov_vnd": "407927"
+    },
+    {
+      "year": 2026,
+      "category": "Sắc Đẹp",
+      "active_skus": 107,
+      "completed_lines": 42973,
+      "completed_orders": 38541,
+      "net_revenue_vnd": "12394297000",
+      "gross_profit_vnd": "5629435000",
+      "gross_margin_pct": "45.42",
+      "aov_vnd": "321587"
+    }
+  ],
+  "top_skus_2026": [
+    {
+      "sku_id": "SKU0297",
+      "product_name": "Máy lọc không khí Mẫu APPLIANCE-297",
+      "category": "Thiết Bị Điện Gia Dụng",
+      "brand": "Không thương hiệu (OEM)",
+      "is_cost_imputed": false,
+      "completed_lines": 4135,
+      "net_revenue_vnd": "91187637000",
+      "gross_profit_vnd": "11894877000",
+      "gross_margin_pct": "13.04"
+    },
+    {
+      "sku_id": "SKU0100",
+      "product_name": "Robot hút bụi Toshiba Mẫu APPLIANCE-100",
+      "category": "Thiết Bị Điện Gia Dụng",
+      "brand": "Toshiba",
+      "is_cost_imputed": false,
+      "completed_lines": 14472,
+      "net_revenue_vnd": "50877092000",
+      "gross_profit_vnd": "8488604000",
+      "gross_margin_pct": "16.68"
+    },
+    {
+      "sku_id": "SKU0431",
+      "product_name": "Tai nghe Bluetooth Mẫu AUDIO-431",
+      "category": "Công Nghệ & Âm Thanh",
+      "brand": "Không thương hiệu (OEM)",
+      "is_cost_imputed": false,
+      "completed_lines": 9669,
+      "net_revenue_vnd": "19542792000",
+      "gross_profit_vnd": "2331752000",
+      "gross_margin_pct": "11.93"
+    },
+    {
+      "sku_id": "SKU0381",
+      "product_name": "Đồ ăn vặt nội địa Mẫu FMCG-381",
+      "category": "Thực Phẩm & Mẹ Bé",
+      "brand": "Không thương hiệu (OEM)",
+      "is_cost_imputed": false,
+      "completed_lines": 64099,
+      "net_revenue_vnd": "15863577000",
+      "gross_profit_vnd": "3232937000",
+      "gross_margin_pct": "20.38"
+    },
+    {
+      "sku_id": "SKU0174",
+      "product_name": "Máy giặt & Máy sấy Toshiba Mẫu APPLIANCE-174",
+      "category": "Thiết Bị Điện Gia Dụng",
+      "brand": "Toshiba",
+      "is_cost_imputed": false,
+      "completed_lines": 479,
+      "net_revenue_vnd": "4398415000",
+      "gross_profit_vnd": "722569000",
+      "gross_margin_pct": "16.43"
+    },
+    {
+      "sku_id": "SKU0299",
+      "product_name": "Bình giữ nhiệt Mẫu SPORT-299",
+      "category": "Thể Thao & Gia Dụng Nhỏ",
+      "brand": "Không thương hiệu (OEM)",
+      "is_cost_imputed": false,
+      "completed_lines": 5067,
+      "net_revenue_vnd": "3170037000",
+      "gross_profit_vnd": "1264809000",
+      "gross_margin_pct": "39.90"
+    },
+    {
+      "sku_id": "SKU0076",
+      "product_name": "Quần Jeans & Kaki Biti's Hunter Mẫu FASHION-076",
+      "category": "Thời Trang & Giày Dép",
+      "brand": "Biti's Hunter",
+      "is_cost_imputed": false,
+      "completed_lines": 1355,
+      "net_revenue_vnd": "2514192000",
+      "gross_profit_vnd": "786296000",
+      "gross_margin_pct": "31.27"
+    },
+    {
+      "sku_id": "SKU0156",
+      "product_name": "Đồ uống & Cà phê Nutifood Mẫu FMCG-156",
+      "category": "Thực Phẩm & Mẹ Bé",
+      "brand": "Nutifood",
+      "is_cost_imputed": false,
+      "completed_lines": 21900,
+      "net_revenue_vnd": "2282649500",
+      "gross_profit_vnd": "437931500",
+      "gross_margin_pct": "19.19"
+    },
+    {
+      "sku_id": "SKU0406",
+      "product_name": "Loa Soundbar & Mini Anker Mẫu AUDIO-406",
+      "category": "Công Nghệ & Âm Thanh",
+      "brand": "Anker",
+      "is_cost_imputed": false,
+      "completed_lines": 604,
+      "net_revenue_vnd": "2109092000",
+      "gross_profit_vnd": "315816000",
+      "gross_margin_pct": "14.97"
+    },
+    {
+      "sku_id": "SKU0170",
+      "product_name": "Nồi chiên & Máy ép Sharp Mẫu APPLIANCE-170",
+      "category": "Thiết Bị Điện Gia Dụng",
+      "brand": "Sharp",
+      "is_cost_imputed": false,
+      "completed_lines": 648,
+      "net_revenue_vnd": "2100451000",
+      "gross_profit_vnd": "168151000",
+      "gross_margin_pct": "8.01"
+    },
+    {
+      "sku_id": "SKU0006",
+      "product_name": "Máy giặt & Máy sấy Toshiba Mẫu APPLIANCE-006",
+      "category": "Thiết Bị Điện Gia Dụng",
+      "brand": "Toshiba",
+      "is_cost_imputed": false,
+      "completed_lines": 280,
+      "net_revenue_vnd": "2088814000",
+      "gross_profit_vnd": "264614000",
+      "gross_margin_pct": "12.67"
+    },
+    {
+      "sku_id": "SKU0081",
+      "product_name": "Sữa bột & Dinh dưỡng Huggies Mẫu FMCG-081",
+      "category": "Thực Phẩm & Mẹ Bé",
+      "brand": "Huggies",
+      "is_cost_imputed": false,
+      "completed_lines": 10470,
+      "net_revenue_vnd": "1995954000",
+      "gross_profit_vnd": "523716000",
+      "gross_margin_pct": "26.24"
+    }
+  ],
+  "pareto_quintiles": [
+    {
+      "rev_quintile": 1,
+      "sku_count": 90,
+      "rev_vnd": "499695551000",
+      "rev_share_pct": "92.14",
+      "gp_vnd": "90166492000",
+      "gp_share_pct": "86.77"
+    },
+    {
+      "rev_quintile": 2,
+      "sku_count": 90,
+      "rev_vnd": "25297069000",
+      "rev_share_pct": "4.66",
+      "gp_vnd": "7706968000",
+      "gp_share_pct": "7.42"
+    },
+    {
+      "rev_quintile": 3,
+      "sku_count": 90,
+      "rev_vnd": "10240359000",
+      "rev_share_pct": "1.89",
+      "gp_vnd": "3544793000",
+      "gp_share_pct": "3.41"
+    },
+    {
+      "rev_quintile": 4,
+      "sku_count": 90,
+      "rev_vnd": "4992059000",
+      "rev_share_pct": "0.92",
+      "gp_vnd": "1799379000",
+      "gp_share_pct": "1.73"
+    },
+    {
+      "rev_quintile": 5,
+      "sku_count": 90,
+      "rev_vnd": "2070855000",
+      "rev_share_pct": "0.38",
+      "gp_vnd": "695690000",
+      "gp_share_pct": "0.67"
+    }
+  ],
+  "seasonality_2026": [
+    {
+      "day_type": "Ngày đôi (3/3..11/11)",
+      "num_days": 9,
+      "avg_daily_orders": "718.6",
+      "avg_daily_rev_trieu_vnd": "1267.6"
+    },
+    {
+      "day_type": "Cuối tuần (T7-CN)",
+      "num_days": 92,
+      "avg_daily_orders": "510.7",
+      "avg_daily_rev_trieu_vnd": "893.1"
+    },
+    {
+      "day_type": "Ngày thường (T2-T6)",
+      "num_days": 233,
+      "avg_daily_orders": "417.3",
+      "avg_daily_rev_trieu_vnd": "739.1"
+    }
+  ]
+}
