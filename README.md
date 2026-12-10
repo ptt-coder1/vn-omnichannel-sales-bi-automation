@@ -57,18 +57,21 @@ flowchart LR
 
 ## 4. Giao diện Dashboard & Minh chứng Automation
 
-> *(Đặt ảnh chụp màn hình của bạn vào thư mục `docs/screenshots/` với đúng tên file bên dưới để GitHub tự hiển thị trực quan!)*
-
 ### Power BI 3 Trang (Full HD 16:9 — Không cuộn dọc, Điều hướng Sidebar)
-1. **Trang 1 — Tổng quan Bán hàng Đa kênh:** 5 KPI Cards kèm dòng tăng/giảm Xanh–Đỏ động + Xu hướng 24 tháng + 4 Kênh + Donut Tỷ trọng Vùng miền + Top 10 SKU.
-   <!-- ![Trang 1 Tổng quan](docs/screenshots/pbi_page1_overview.png) -->
-2. **Trang 2 — Phân tích Kênh bán & Ngành hàng:** Field Parameter chọn chỉ số động (`B` / `%` / `M`) + Hủy/Hoàn COD + Bảng P&L 4 Kênh.
-   <!-- ![Trang 2 Kênh & Ngành hàng](docs/screenshots/pbi_page2_channel_category.png) -->
-3. **Trang 3 — Hiệu suất Cửa hàng & Mùa vụ:** Đối chiếu POS H1 vs H2 + 2 Biểu đồ tròn Donut tương tác theo Loại ngày & Hạng khách hàng.
-   <!-- ![Trang 3 Cửa hàng & Mùa vụ](docs/screenshots/pbi_page3_pos_seasonality.png) -->
 
-### Power Automate Cloud Webhook & Email Cảnh báo Tự động
-<!-- ![Power Automate Run History](docs/screenshots/power_automate_webhook_run.png) -->
+1. **Trang 1 — Tổng quan Bán hàng Đa kênh:** 5 KPI Cards kèm dòng tăng/giảm Xanh–Đỏ động + Xu hướng 24 tháng + 4 Kênh + Donut Tỷ trọng Vùng miền + Top 10 SKU + Nhãn cập nhật tự động (`10/12/2026`).
+   ![Trang 1 Tổng quan Bán hàng Đa kênh](docs/screenshots/pbi_page1_overview.png)
+
+2. **Trang 2 — Phân tích Kênh bán & Ngành hàng:** Field Parameter chọn chỉ số động (`B` / `%` / `M`) + Tỷ lệ Hủy/Hoàn COD + Bảng P&L 4 Kênh.
+   ![Trang 2 Kênh bán & Ngành hàng](docs/screenshots/pbi_page2_channel_category.png)
+
+3. **Trang 3 — Hiệu suất Cửa hàng & Mùa vụ:** Đối chiếu POS H1 vs H2 + 2 Biểu đồ tròn Donut tương tác theo Loại ngày & Hạng khách hàng.
+   ![Trang 3 Cửa hàng & Mùa vụ](docs/screenshots/pbi_page3_pos_seasonality.png)
+
+### Microsoft Power Automate Cloud Flow (`VN_Sales_Daily_Report_Alert` — 6/6 Bước Xanh)
+*Tự động kích hoạt Refresh Power BI Service qua On-premises Data Gateway → Chờ nạp dữ liệu → Chạy truy vấn DAX lấy KPI mới nhất → Tạo bảng HTML → Gửi Email báo cáo hàng ngày (hỗ trợ cả Trigger HTTP Webhook Event-Driven tại [`scripts/07_notify_power_automate.py`](scripts/07_notify_power_automate.py)).*
+
+![Power Automate Cloud Run History 6/6 Green](docs/screenshots/power_automate_run.png)
 
 ---
 
